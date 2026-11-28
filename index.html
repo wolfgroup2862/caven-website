@@ -118,12 +118,12 @@ header:not(.solid){color:#fff}header:not(.solid) nav a{border-color:#ffffff99}
 .arr i:nth-child(2){animation-delay:.2s}
 @keyframes arr{0%,100%{opacity:.2;translate:0 -3px}50%{opacity:1;translate:0 3px}}
 .scene{perspective:1100px;z-index:2;will-change:transform,opacity}
-.box{--w:min(28vw,400px,37vh);--h:calc(var(--w)*1.25);width:var(--w);height:var(--h);position:relative;transform-style:preserve-3d;will-change:transform}
+.box{--w:min(28vw,400px,31vh);--h:calc(var(--w)*1.414);width:var(--w);height:var(--h);position:relative;transform-style:preserve-3d;will-change:transform}
 .face{position:absolute;inset:0;backface-visibility:hidden;border-radius:6px;overflow:hidden;background:linear-gradient(170deg,#d7d9f8,#aab0f2);color:var(--ink);text-align:center;padding-top:7%;box-shadow:inset 0 0 0 1px #ffffff55}
 .face small{display:block;font:500 13px var(--sans)}
 .face b{display:block;font:800 clamp(34px,3.6vw,52px)/1.1 var(--serif)}
 .face svg{position:absolute;left:0;bottom:0;width:100%;height:68%}
-.face.photo{padding:0;background:#0b0e1b}.face.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.face.photo{padding:0;background:#0b0e1b}.face.photo img{position:absolute;inset:0;width:100%;height:100%;display:block}.face.photo .bg{object-fit:cover;filter:blur(14px) brightness(.55) saturate(1.2);transform:scale(1.15)}.face.photo .fg{object-fit:contain}
 .face.dark{background:linear-gradient(170deg,#1c2078,#0d1040);color:#fff}
 .face.logo-f{display:grid;place-items:center;padding:0;font:700 26px var(--serif)}
 .shadow{position:absolute;width:80%;height:40px;left:10%;bottom:-50px;background:radial-gradient(#2f35f088,transparent 70%);filter:blur(6px)}
@@ -184,7 +184,7 @@ footer small{display:block;color:#6f7290;font-size:13px;margin-top:4px}
  .hero .stats{position:relative;inset:auto;width:auto;margin:20px 16px 0;gap:8px}
  .stat{padding:14px 10px;min-height:96px}.stat small{font-size:12px}
  .soc{grid-template-columns:repeat(2,minmax(0,1fr))}
- .box{--w:min(70vw,60vh)}
+ .box{--w:min(68vw,40vh)}
  .route{aspect-ratio:1000/2600}
  .st h3{font-size:clamp(26px,8vw,40px)}
  .ribbon{display:none}
@@ -316,7 +316,7 @@ const FACES=[['p1.webp','Bangsar South Specialist poster'],['p2.webp','Wolf Grou
 $('#box').innerHTML=FACES.map(([src,alt],i)=>{
  const tf=`transform:rotateY(${i*90}deg) translateZ(calc(var(--w)/2))`;
  if(src==='logo')return `<div class="face dark logo-f" style="${tf}">Wolf Group</div>`;
- return `<div class="face photo" style="${tf}"><img src="${src}" alt="${alt}" loading="eager"></div>`;
+ return `<div class="face photo" style="${tf}"><img class="bg" src="${src}" alt="" aria-hidden="true"><img class="fg" src="${src}" alt="${alt}" loading="eager"></div>`;
 }).join('');
 /* flying covers */
 const FLY=[['The creator diaries','blue','person',-.42,-.32,-200,150],['Deeper Conversations','sea','sea',-.18,.06,-700,250],['Creator talks','blue','mic',-.02,-.12,-900,90],['Small shows big dreams','navy','mic',.06,.08,-1100,90],['Better than yesterday','lav','cap',.16,.16,-1300,150],['The idea hour','navy','mic',.36,-.26,-500,130],['Ideas in public','blue','head',-.3,.28,-1600,130],['The next episode','navy','mic',.34,.3,-1900,140],['The long form','lav','mount',-.4,-.1,-2200,160],['Creator talks','blue','mic',.24,-.08,-2500,120],['Small shows big dreams','navy','mic',-.08,-.3,-2800,110],['Better than yesterday','lav','cap',.04,.26,-3100,150]];

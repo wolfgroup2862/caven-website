@@ -657,7 +657,7 @@ html,body{overflow-x:clip}
     <span class="anc" id="enquiry"></span><h3 class="fh" data-i="nav_form"></h3>
     <form id="form" novalidate>
       <div class="fld"><input id="nm" name="name" placeholder="Name" data-p="ph_name" autocomplete="name" aria-label="Name"></div>
-      <div class="fld"><label for="rt" data-i="lab_reply">Reply to</label><span class="sep"></span><input id="rt" name="reply" value="+60 16-639 3899 (WhatsApp)" readonly tabindex="-1" aria-label="Send to WhatsApp +60 16-639 3899"></div>
+      <div class="fld"><label for="rt" data-i="lab_reply">Reply to</label><span class="sep"></span><input id="rt" name="reply" value="BHG TEAM" readonly tabindex="-1" aria-label="Send to BHG Team on WhatsApp"></div>
       <div class="mk msg"><textarea id="tx" name="msg" placeholder="" data-p="ph_msg" aria-label="Message"></textarea><i></i><i></i><i></i><i></i></div>
       <p class="note" data-i="note">A few lines is enough — budget, timing and a link or two help.</p>
       <button class="send" type="submit" data-i="send">Get in touch</button>
@@ -898,7 +898,7 @@ form.addEventListener('submit',e=>{e.preventDefault();const nm=$('#nm').value.tr
   const mail=`mailto:${CONFIG.email}?subject=${encodeURIComponent('Property enquiry'+(nm?' — '+nm:''))}&body=${encodeURIComponent(body)}`;
   ready.className='ready on';
   let w=null;try{w=window.open(wa,'_blank','noopener')}catch(err){}
-  ready.innerHTML=LANG==='zh'?`正在打开 WhatsApp，发送到 <b>${esc(CONFIG.phone)}</b>。没有自动打开？<a class="wa" href="${esc(wa)}" target="_blank" rel="noopener">点这里用 WhatsApp 发送</a>，或 <a href="${esc(mail)}">用电邮发送</a>。<button type="button" id="cp">${T('m_copy')}</button>`:`Opening WhatsApp to <b>${esc(CONFIG.phone)}</b>. Didn't open? <a class="wa" href="${esc(wa)}" target="_blank" rel="noopener">Tap here to send on WhatsApp</a> or <a href="${esc(mail)}">send by email</a>.<button type="button" id="cp">${T('m_copy')}</button>`;
+  ready.innerHTML=LANG==='zh'?`正在打开 WhatsApp，发送给 <b>BHG TEAM</b>。没有自动打开？<a class="wa" href="${esc(wa)}" target="_blank" rel="noopener">点这里用 WhatsApp 发送</a>，或 <a href="${esc(mail)}">用电邮发送</a>。<button type="button" id="cp">${T('m_copy')}</button>`:`Opening WhatsApp to <b>BHG TEAM</b>. Didn't open? <a class="wa" href="${esc(wa)}" target="_blank" rel="noopener">Tap here to send on WhatsApp</a> or <a href="${esc(mail)}">send by email</a>.<button type="button" id="cp">${T('m_copy')}</button>`;
   $('#cp').onclick=async()=>{try{await navigator.clipboard.writeText(body);$('#cp').textContent=T('m_copied')}catch(err){$('#cp').textContent=T('m_blocked')}}});
 
 /* loop */

@@ -510,6 +510,11 @@ html,body{overflow-x:clip}
 #port .track .cname{opacity:var(--u,0)}
 .port{padding-top:calc(var(--navh,80px) + 12px)!important;justify-content:safe center!important}
 .nav.solid{background:rgba(12,12,12,.97)!important}
+/* thinner top menu */
+.nav{padding-top:8px!important;padding-bottom:8px!important}
+.brand-logo img{height:34px}
+@media(max-width:1100px) and (min-width:601px){.brand-logo img{height:26px}}
+@media(max-width:600px){.nav{padding:5px 10px!important;gap:8px}.brand-logo{padding-top:2px}.brand-logo img{height:20px}.nav .links{font-size:12px;gap:0 9px;line-height:1.25}.nav .links a,.nav .links>.dd>a{padding:3px 0}.nav .lang{padding:2px 8px;font-size:11px}}
 </style>
 </head>
 <body>

@@ -508,6 +508,8 @@ html,body{overflow-x:clip}
 .stage,.stage *,.grid,.grid *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .stage img,.grid img{pointer-events:none;-webkit-user-drag:none}
 #port .track .cname{opacity:var(--u,0)}
+.port{padding-top:calc(var(--navh,80px) + 12px)!important;justify-content:safe center!important}
+.nav.solid{background:rgba(12,12,12,.97)!important}
 </style>
 </head>
 <body>
@@ -797,7 +799,7 @@ const build=f=>{list=CONFIG.townships.map((p,i)=>({...p,i,s:T('k_rs'),z:T('k_rs'
   cur=Math.min(cur,list.length-1);pos=cur;setCap()};
 const setCap=()=>{const p=list[cur];if(!p)return;const h=cap.querySelector('h3'),q=cap.querySelector('p');h.style.opacity=q.style.opacity=0;setTimeout(()=>{h.textContent=p.t;q.textContent=sub(p);h.style.opacity=q.style.opacity=1},200)};
 const go=n=>{const m=Math.max(0,Math.min(list.length-1,n));if(m!==cur){cur=m;setCap()}};
-const size=()=>{ch=Math.min(600,innerHeight*(innerWidth<600?.42:.5),innerWidth*1.1);cw=ch*9/16;port.style.setProperty('--cw',cw+'px');port.style.setProperty('--ch',ch+'px');stage.style.height=ch+30+'px';const ph=innerWidth<600;STEP=ph?.74:.44;CUR=ph?{r:1.45,z:1,rot:58,lim:1.9}:{r:2.5,z:.6,rot:44,lim:1.62};dirty=true};
+const size=()=>{ch=Math.min(560,innerHeight*(innerWidth<600?.38:innerHeight<800?.35:.42),innerWidth*1.1);cw=ch*9/16;port.style.setProperty('--cw',cw+'px');port.style.setProperty('--ch',ch+'px');stage.style.height=ch+30+'px';const ph=innerWidth<600;STEP=ph?.74:.44;CUR=ph?{r:1.45,z:1,rot:58,lim:1.9}:{r:2.5,z:.6,rot:44,lim:1.62};dirty=true};
 let dirty=true;
 size();addEventListener('resize',size);
 const carTick=()=>{const prev=pos;if(dragging) pos=dragPos; else {pos+=(cur-pos)*(1-Math.pow(1-.11,dtf));if(Math.abs(cur-pos)<.0006)pos=cur}
@@ -980,5 +982,6 @@ loop();
 <script>{const L=document.getElementById('lbx'),I=L.querySelector('img');document.querySelectorAll('.sp').forEach(b=>{b.querySelector('img').src=b.dataset.full;b.addEventListener('click',()=>{I.src=b.dataset.full;I.alt=b.textContent.trim();L.classList.add('on')})});const c=()=>L.classList.remove('on');L.addEventListener('click',c);addEventListener('keydown',e=>{if(e.key==='Escape')c()})}</script>
 <script>{const t=document.getElementById('sctrack');if(t){const w=t.parentNode,L=w.querySelector('.scar.l'),R=w.querySelector('.scar.r');const st=()=>{const c=t.querySelector('.scol');return c?c.getBoundingClientRect().width+20:300};const up=()=>{L.disabled=t.scrollLeft<4;R.disabled=t.scrollLeft+t.clientWidth>=t.scrollWidth-4};L.onclick=()=>t.scrollBy({left:-st(),behavior:'smooth'});R.onclick=()=>t.scrollBy({left:st(),behavior:'smooth'});t.addEventListener('scroll',up,{passive:true});addEventListener('resize',up);up()}}</script>
 <script>document.querySelectorAll('.stage,.grid').forEach(el=>el.addEventListener('contextmenu',e=>e.preventDefault()))</script>
+<script>{const n=document.querySelector('.nav'),f=()=>document.documentElement.style.setProperty('--navh',n.getBoundingClientRect().height+'px');f();addEventListener('resize',f);setTimeout(f,800)}</script>
 </body>
 </html>

@@ -507,6 +507,7 @@ html[lang=zh] .fb-h{font-family:'Noto Sans SC',sans-serif;font-size:clamp(34px,5
 html,body{overflow-x:clip}
 .stage,.stage *,.grid,.grid *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .stage img,.grid img{pointer-events:none;-webkit-user-drag:none}
+#port .track .cname{opacity:var(--u,0)}
 </style>
 </head>
 <body>
@@ -766,7 +767,7 @@ const portTick=()=>{const p=cl((sy-M.pt)/(M.ph-innerHeight));portP=p;if(sy<M.pt-
   const k=RM?(p>.1?1:0):eio(cl((p-.04)/.42));
   const S0=(innerWidth>innerHeight?innerHeight/ch:Math.max(innerWidth/cw,innerHeight/ch))*1.04,sc=S0+(1-S0)*k,dy=(innerHeight/2-M.scy)*(1-k);
   track.style.transform=`translate3d(0,${dy}px,0) scale(${sc})`;track.style.opacity=cl((p+.02)/.08);
-  const u=cl((p-.44)/.14);if(Math.abs(u-lastU)>.001){uis.forEach(el=>el.style.opacity=u);lastU=u}
+  const u=cl((p-.44)/.14);if(Math.abs(u-lastU)>.001){uis.forEach(el=>el.style.opacity=u);port.style.setProperty('--u',u);lastU=u}
   const live=u>.6;if(live!==lastLive){port.classList.toggle('live',live);lastLive=live}};
 
 /* portfolio art */
